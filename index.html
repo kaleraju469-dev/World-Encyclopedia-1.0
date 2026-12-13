@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>World Encyclopedia</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --text:#182230;
+    --muted:#687386;
+    --primary:#315efb;
+    --primary2:#684cff;
+    --border:#e1e6ef;
+    --shadow:0 12px 35px rgba(25,35,55,.09);
+}
+
+body.dark{
+    --bg:#10141d;
+    --card:#181e29;
+    --text:#f5f7fb;
+    --muted:#aab3c2;
+    --border:#2c3442;
+    --shadow:0 12px 35px rgba(0,0,0,.3);
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:.25s;
+}
+
+/* HEADER */
+
+header{
+    background:linear-gradient(135deg,#315efb,#684cff);
+    color:white;
+    padding:24px 18px 35px;
+}
+
+.header-inner{
+    max-width:1250px;
+    margin:auto;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:28px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-icon{
+    width:48px;
+    height:48px;
+    background:rgba(255,255,255,.18);
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:27px;
+}
+
+.logo h1{
+    font-size:24px;
+}
+
+.logo p{
+    opacity:.8;
+    font-size:12px;
+}
+
+.header-buttons{
+    display:flex;
+    gap:8px;
+}
+
+.header-buttons button{
+    border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.14);
+    color:white;
+    padding:10px 13px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.hero{
+    text-align:center;
+}
+
+.hero h2{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    opacity:.9;
+    margin-bottom:25px;
+}
+
+/* SEARCH */
+
+.search-box{
+    max-width:850px;
+    margin:auto;
+    background:white;
+    padding:8px;
+    border-radius:17px;
+    display:flex;
+    box-shadow:0 15px 40px rgba(0,0,0,.18);
+}
+
+.search-box input{
+    flex:1;
+    border:0;
+    outline:none;
+    padding:16px;
+    font-size:16px;
+    color:#222;
+    min-width:0;
+}
+
+.search-box button{
+    border:0;
+    background:#315efb;
+    color:white;
+    padding:0 25px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+}
+
+.search-box button:hover{
+    background:#244bd5;
+}
+
+/* MAIN */
+
+main{
+    max-width:1250px;
+    margin:auto;
+    padding:25px 18px 60px;
+}
+
+/* CONTROLS */
+
+.controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+select{
+    padding:11px 14px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    border-radius:10px;
+    outline:none;
+}
+
+.action-btn{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    padding:11px 15px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.action-btn:hover{
+    border-color:var(--primary);
+}
+
+/* CATEGORIES */
+
+.categories{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.category{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    padding:9px 14px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.category:hover,
+.category.active{
+    background:var(--primary);
+    color:white;
+    border-color:var(--primary);
+}
+
+/* STATUS */
+
+.status{
+    color:var(--muted);
+    margin:15px 0;
+}
+
+/* RESULTS */
+
+.results{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:18px;
+}
+
+.result-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:.2s;
+    cursor:pointer;
+}
+
+.result-card:hover{
+    transform:translateY(-4px);
+}
+
+.result-image{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    background:linear-gradient(135deg,#dfe6ff,#f1f3ff);
+}
+
+.result-content{
+    padding:18px;
+}
+
+.result-content h3{
+    font-size:19px;
+    margin-bottom:7px;
+}
+
+.result-description{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+.snippet{
+    color:var(--muted);
+    line-height:1.5;
+    font-size:14px;
+}
+
+.card-bottom{
+    margin-top:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.read-btn{
+    background:var(--primary);
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+    font-size:13px;
+}
+
+.favorite{
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* EMPTY */
+
+.empty{
+    text-align:center;
+    padding:70px 20px;
+    color:var(--muted);
+}
+
+.empty-icon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+/* LOADING */
+
+.loading{
+    text-align:center;
+    padding:50px;
+}
+
+.spinner{
+    width:45px;
+    height:45px;
+    border:5px solid var(--border);
+    border-top-color:var(--primary);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+    margin:0 auto 15px;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* DETAIL */
+
+.detail{
+    display:none;
+}
+
+.detail-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+.detail-top{
+    display:grid;
+    grid-template-columns:320px 1fr;
+    gap:25px;
+    padding:25px;
+}
+
+.detail-image{
+    width:100%;
+    max-height:330px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.detail-title{
+    font-size:36px;
+    margin-bottom:8px;
+}
+
+.detail-desc{
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+.detail-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.detail-actions button,
+.detail-actions a{
+    padding:11px 15px;
+    border-radius:9px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.detail-actions .primary{
+    background:var(--primary);
+    color:white;
+    border-color:var(--primary);
+}
+
+.article{
+    padding:0 30px 35px;
+}
+
+.article h2{
+    margin:25px 0 12px;
+    font-size:23px;
+}
+
+.article p{
+    line-height:1.75;
+    color:var(--text);
+    margin-bottom:13px;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:20px;
+}
+
+.tag{
+    background:rgba(49,94,251,.1);
+    color:var(--primary);
+    padding:7px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+/* RECENT */
+
+.recent{
+    margin-top:30px;
+}
+
+.recent h3{
+    margin-bottom:12px;
+}
+
+.recent-list{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.recent-item{
+    padding:8px 12px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:30px 15px;
+    border-top:1px solid var(--border);
+}
+
+footer a{
+    color:var(--primary);
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .hero h2{
+        font-size:30px;
+    }
+
+    .topbar{
+        align-items:flex-start;
+    }
+
+    .logo h1{
+        font-size:19px;
+    }
+
+    .logo-icon{
+        width:40px;
+        height:40px;
+        font-size:21px;
+    }
+
+    .search-box{
+        flex-direction:column;
+        background:white;
+        padding:6px;
+    }
+
+    .search-box input{
+        padding:14px;
+    }
+
+    .search-box button{
+        padding:13px;
+    }
+
+    .detail-top{
+        grid-template-columns:1fr;
+    }
+
+    .detail-title{
+        font-size:28px;
+    }
+
+    .article{
+        padding:0 18px 25px;
+    }
+
+    .results{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="header-inner">
+
+<div class="topbar">
+
+<div class="logo">
+
+<div class="logo-icon">🌍</div>
+
+<div>
+<h1>World Encyclopedia</h1>
+<p>Explore the knowledge of the world</p>
+</div>
+
+</div>
+
+<div class="header-buttons">
+
+<button onclick="toggleDark()">🌙</button>
+
+<button onclick="showFavorites()">⭐</button>
+
+</div>
+
+</div>
+
+
+<div class="hero">
+
+<h2>Explore Everything</h2>
+
+<p>
+Animals • Birds • Mammals • People • Sports • Movies • Music • Business • Science • History • More
+</p>
+
+
+<div class="search-box">
+
+<input
+id="searchInput"
+type="search"
+placeholder="Search anything... e.g. Tiger, Messi, India, Einstein..."
+onkeydown="handleEnter(event)"
+>
+
+<button onclick="searchWiki()">🔎 Search</button>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+
+<main>
+
+<div class="controls">
+
+<select id="language" onchange="changeLanguage()">
+
+<option value="en">🇬🇧 English</option>
+<option value="hi">🇮🇳 हिन्दी</option>
+<option value="mr">🇮🇳 मराठी</option>
+
+</select>
+
+
+<select id="categorySelect" onchange="selectCategory(this.value)">
+
+<option value="all">All Categories</option>
+<option value="animals">Animals</option>
+<option value="birds">Birds</option>
+<option value="mammals">Mammals</option>
+<option value="sports">Sports</option>
+<option value="movies">Movies</option>
+<option value="music">Music</option>
+<option value="business">Business</option>
+<option value="science">Science</option>
+<option value="history">History</option>
+<option value="geography">Geography</option>
+<option value="technology">Technology</option>
+
+</select>
+
+
+<button class="action-btn" onclick="randomArticle()">
+🎲 Random
+</button>
+
+<button class="action-btn" onclick="clearSearch()">
+✕ Clear
+</button>
+
+</div>
+
+
+<div class="categories">
+
+<button class="category active" onclick="selectCategory('all')">🌎 All</button>
+<button class="category" onclick="selectCategory('animals')">🐾 Animals</button>
+<button class="category" onclick="selectCategory('birds')">🦅 Birds</button>
+<button class="category" onclick="selectCategory('mammals')">🦁 Mammals</button>
+<button class="category" onclick="selectCategory('sports')">⚽ Sports</button>
+<button class="category" onclick="selectCategory('movies')">🎬 Movies</button>
+<button class="category" onclick="selectCategory('music')">🎵 Music</button>
+<button class="category" onclick="selectCategory('business')">💼 Business</button>
+<button class="category" onclick="selectCategory('science')">🔬 Science</button>
+<button class="category" onclick="selectCategory('history')">🏛️ History</button>
+<button class="category" onclick="selectCategory('technology')">💻 Technology</button>
+
+</div>
+
+
+<div id="status" class="status">
+Search for anything in the world.
+</div>
+
+
+<div id="results" class="results"></div>
+
+
+<div id="detail" class="detail"></div>
+
+
+<div id="recent" class="recent"></div>
+
+</main>
+
+
+<footer>
+
+<p>
+World Encyclopedia uses public Wikipedia knowledge.
+</p>
+
+<p style="margin-top:8px">
+Information is provided by Wikimedia projects and may change over time.
+</p>
+
+</footer>
+
+
+<script>
+
+let currentLanguage = "en";
+let currentCategory = "all";
+let currentResults = [];
+
+const domains = {
+    en:"en.wikipedia.org",
+    hi:"hi.wikipedia.org",
+    mr:"mr.wikipedia.org"
+};
+
+
+const categoryTerms = {
+
+    animals:"animal",
+    birds:"bird",
+    mammals:"mammal",
+    sports:"sport",
+    movies:"film",
+    music:"musician",
+    business:"businessperson",
+    science:"scientist",
+    history:"history",
+    geography:"geography",
+    technology:"technology"
+
+};
+
+
+function apiBase(){
+
+    return "https://" + domains[currentLanguage] + "/w/api.php";
+
+}
+
+
+/* ENTER SEARCH */
+
+function handleEnter(event){
+
+    if(event.key === "Enter"){
+        searchWiki();
+    }
+
+}
+
+
+/* SEARCH */
+
+async function searchWiki(){
+
+    const input = document.getElementById("searchInput");
+
+    let query = input.value.trim();
+
+    if(!query && currentCategory === "all"){
+
+        alert("Please type something to search.");
+
+        return;
+    }
+
+
+    if(!query){
+
+        query = categoryTerms[currentCategory];
+
+    }
+
+
+    saveRecent(query);
+
+    showLoading();
+
+    try{
+
+        let searchQuery = query;
+
+        if(currentCategory !== "all" && !query.includes(categoryTerms[currentCategory])){
+
+            searchQuery += " " + categoryTerms[currentCategory];
+
+        }
+
+
+        const params = new URLSearchParams({
+
+            action:"query",
+
+            list:"search",
+
+            srsearch:searchQuery,
+
+            srlimit:"30",
+
+            srprop:"snippet|titlesnippet",
+
+            format:"json",
+
+            origin:"*"
+
+        });
+
+
+        const response = await fetch(
+            apiBase() + "?" + params.toString()
+        );
+
+
+        if(!response.ok){
+
+            throw new Error("Network error");
+
+        }
+
+
+        const data = await response.json();
+
+        currentResults = data.query?.search || [];
+
+
+        if(currentResults.length === 0){
+
+            showEmpty("No results found. Try another search.");
+
+            return;
+
+        }
+
+
+        await enrichResults(currentResults);
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        showEmpty(
+            "Unable to contact Wikipedia right now. Check your internet connection and try again."
+        );
+
+    }
+
+}
+
+
+/* GET IMAGES */
+
+async function enrichResults(results){
+
+    const titles = results.map(x => x.title).join("|");
+
+
+    const params = new URLSearchParams({
+
+        action:"query",
+
+        prop:"pageimages|description",
+
+        titles:titles,
+
+        pithumbsize:"600",
+
+        pilimit:"30",
+
+        format:"json",
+
+        origin:"*"
+
+    });
+
+
+    try{
+
+        const response = await fetch(
+            apiBase() + "?" + params.toString()
+        );
+
+        const data = await response.json();
+
+        const pages = data.query?.pages || {};
+
+        const pageMap = {};
+
+
+        Object.values(pages).forEach(page => {
+
+            pageMap[page.title] = page;
+
+        });
+
+
+        results.forEach(item => {
+
+            const page = pageMap[item.title];
+
+            item.image = page?.thumbnail?.source || "";
+
+            item.description = page?.description || "";
+
+        });
+
+
+        renderResults(results);
+
+    }
+
+    catch(error){
+
+        renderResults(results);
+
+    }
+
+}
+
+
+/* DISPLAY RESULTS */
+
+function renderResults(results){
+
+    document.getElementById("detail").style.display = "none";
+
+    const container = document.getElementById("results");
+
+    container.style.display = "grid";
+
+    document.getElementById("status").textContent =
+        results.length + " result(s) found";
+
+
+    container.innerHTML = results.map((item,index) => {
+
+        const image = item.image
+            ? `<img class="result-image"
+                    src="${escapeAttr(item.image)}"
+                    alt="${escapeAttr(item.title)}">`
+            : `<div class="result-image"
+                    style="display:flex;align-items:center;justify-content:center;font-size:60px">
+                    🌍
+               </div>`;
+
+
+        return `
+
+        <div class="result-card"
+             onclick="openArticle(${index})">
+
+            ${image}
+
+            <div class="result-content">
+
+                <h3>${escapeHtml(item.title)}</h3>
+
+                ${
+                    item.description
+                    ? `<div class="result-description">
+                        ${escapeHtml(item.description)}
+                       </div>`
+                    : ""
+                }
+
+                <div class="snippet">
+                    ${stripHTML(item.snippet || "Wikipedia article")}
+                </div>
+
+                <div class="card-bottom">
+
+                    <span class="read-btn">
+                        Read details →
+                    </span>
+
+                    <span
+                        class="favorite"
+                        onclick="event.stopPropagation();toggleFavorite('${escapeAttr(item.title)}')">
+                        ☆
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+
+    }).join("");
+
+}
+
+
+/* ARTICLE */
+
+async function openArticle(index){
+
+    const item = currentResults[index];
+
+    if(!item) return;
+
+    showArticleLoading(item.title);
+
+
+    try{
+
+        const params = new URLSearchParams({
+
+            action:"query",
+
+            prop:"extracts|pageimages|info|categories",
+
+            titles:item.title,
+
+            explaintext:"1",
+
+            exchars:"30000",
+
+            exlimit:"1",
+
+            inprop:"url",
+
+            piprop:"thumbnail|original",
+
+            pithumbsize:"1000",
+
+            cllimit:"30",
+
+            clshow:"!hidden",
+
+            format:"json",
+
+            origin:"*"
+
+        });
+
+
+        const response = await fetch(
+            apiBase() + "?" + params.toString()
+        );
+
+
+        if(!response.ok){
+
+            throw new Error("Could not load article");
+
+        }
+
+
+        const data = await response.json();
+
+        const pages = data.query?.pages || {};
+
+        const page = Object.values(pages)[0];
+
+
+        if(!page || page.missing){
+
+            throw new Error("Article not found");
+
+        }
+
+
+        renderArticle(page);
+
+    }
+
+    catch(error){
+
+        showEmpty(
+            "Could not load this article. Please try again."
+        );
+
+    }
+
+}
+
+
+/* ARTICLE VIEW */
+
+function renderArticle(page){
+
+    document.getElementById("results").style.display = "none";
+
+    const detail = document.getElementById("detail");
+
+    detail.style.display = "block";
+
+
+    const image =
+        page.original?.source ||
+        page.thumbnail?.source ||
+        "";
+
+
+    const articleURL =
+        page.fullurl ||
+        `https://${domains[currentLanguage]}/wiki/${encodeURIComponent(
+            page.title.replace(/ /g,"_")
+        )}`;
+
+
+    const categories = (page.categories || [])
+        .slice(0,20)
+        .map(c => {
+
+            const name =
+                c.title.replace(/^Category:/,"");
+
+            return `<span class="tag">
+                        ${escapeHtml(name)}
+                    </span>`;
+
+        })
+        .join("");
+
+
+    const paragraphs =
+        formatArticle(page.extract || "No detailed text available.");
+
+
+    detail.innerHTML = `
+
+    <div class="detail-box">
+
+        <div class="detail-top">
+
+            ${
+                image
+                ? `<img
+                    class="detail-image"
+                    src="${escapeAttr(image)}"
+                    alt="${escapeAttr(page.title)}">`
+                : `<div
+                    class="detail-image"
+                    style="display:flex;align-items:center;justify-content:center;font-size:100px;background:linear-gradient(135deg,#dce4ff,#f5f6ff)">
+                    🌍
+                   </div>`
+            }
+
+
+            <div>
+
+                <div style="color:var(--muted);margin-bottom:7px">
+                    Wikipedia article
+                </div>
+
+                <h1 class="detail-title">
+                    ${escapeHtml(page.title)}
+                </h1>
+
+                ${
+                    page.description
+                    ? `<div class="detail-desc">
+                         ${escapeHtml(page.description)}
+                       </div>`
+                    : ""
+                }
+
+
+                <div class="detail-actions">
+
+                    <button
+                        class="primary"
+                        onclick="backToResults()">
+                        ← Back
+                    </button>
+
+
+                    <a
+                        href="${escapeAttr(articleURL)}"
+                        target="_blank"
+                        rel="noopener">
+                        📖 Full Wikipedia Article
+                    </a>
+
+
+                    <button onclick="toggleFavorite('${escapeAttr(page.title)}')">
+                        ⭐ Favorite
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="article">
+
+            <h2>📚 Detailed Information</h2>
+
+            ${paragraphs}
+
+
+            ${
+                categories
+                ? `
+                <h2>🏷️ Related Categories</h2>
+
+                <div class="tags">
+                    ${categories}
+                </div>
+                `
+                : ""
+            }
+
+        </div>
+
+    </div>
+
+    `;
+
+
+    window.scrollTo({
+
+        top:0,
+        behavior:"smooth"
+
+    });
+
+}
+
+
+/* FORMAT ARTICLE */
+
+function formatArticle(text){
+
+    const clean = text
+        .replace(/\r/g,"")
+        .replace(/\n{3,}/g,"\n\n")
+        .trim();
+
+
+    const blocks = clean.split(/\n\n+/);
+
+
+    return blocks
+        .filter(block => block.trim())
+        .map(block => {
+
+            const value = block.trim();
+
+            if(
+                value.length < 100 &&
+                !value.endsWith(".") &&
+                !value.endsWith(":")
+            ){
+
+                return `<h2>${escapeHtml(value)}</h2>`;
+
+            }
+
+
+            return `<p>${escapeHtml(value)}</p>`;
+
+        })
+        .join("");
+
+}
+
+
+/* RANDOM */
+
+async function randomArticle(){
+
+    showLoading();
+
+    try{
+
+        const params = new URLSearchParams({
+
+            action:"query",
+
+            list:"random",
+
+            rnnamespace:"0",
+
+            rnlimit:"1",
+
+            format:"json",
+
+            origin:"*"
+
+        });
+
+
+        const response = await fetch(
+            apiBase() + "?" + params.toString()
+        );
+
+
+        const data = await response.json();
+
+        const title = data.query.random[0].title;
+
+
+        document.getElementById("searchInput").value = title;
+
+        currentCategory = "all";
+
+        await searchWiki();
+
+    }
+
+    catch(error){
+
+        showEmpty("Could not load a random article.");
+
+    }
+
+}
+
+
+/* CATEGORY */
+
+function selectCategory(category){
+
+    currentCategory = category;
+
+    document.getElementById("categorySelect").value = category;
+
+
+    document.querySelectorAll(".category")
+        .forEach(button => {
+
+            button.classList.remove("active");
+
+            if(
+                button.textContent
+                    .toLowerCase()
+                    .includes(
+                        category === "all"
+                        ? "all"
+                        : category
+                    )
+            ){
+
+                button.classList.add("active");
+
+            }
+
+        });
+
+
+    const input = document.getElementById("searchInput");
+
+
+    if(!input.value.trim()){
+
+        searchWiki();
+
+    }
+
+}
+
+
+/* LANGUAGE */
+
+function changeLanguage(){
+
+    currentLanguage =
+        document.getElementById("language").value;
+
+
+    const input =
+        document.getElementById("searchInput");
+
+
+    if(input.value.trim()){
+
+        searchWiki();
+
+    }
+
+}
+
+
+/* DARK MODE */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "worldDark",
+        document.body.classList.contains("dark")
+    );
+
+}
+
+
+if(localStorage.getItem("worldDark") === "true"){
+
+    document.body.classList.add("dark");
+
+}
+
+
+/* FAVORITES */
+
+function getFavorites(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem("worldFavorites") || "[]"
+        );
+
+    }
+
+    catch{
+
+        return [];
+
+    }
+
+}
+
+
+function toggleFavorite(title){
+
+    let favorites = getFavorites();
+
+    if(favorites.includes(title)){
+
+        favorites =
+            favorites.filter(x => x !== title);
+
+    }
+    else{
+
+        favorites.push(title);
+
+    }
+
+
+    localStorage.setItem(
+        "worldFavorites",
+        JSON.stringify(favorites)
+    );
+
+
+    alert(
+        favorites.includes(title)
+        ? "⭐ Added to favorites"
+        : "Removed from favorites"
+    );
+
+}
+
+
+function showFavorites(){
+
+    const favorites = getFavorites();
+
+
+    if(favorites.length === 0){
+
+        alert("You don't have any favorite articles yet.");
+
+        return;
+
+    }
+
+
+    const container = document.getElementById("results");
+
+    document.getElementById("detail").style.display = "none";
+
+    container.style.display = "grid";
+
+
+    document.getElementById("status").textContent =
+        "⭐ Your Favorite Articles";
+
+
+    container.innerHTML = favorites.map((title,index) => `
+
+        <div class="result-card"
+             onclick="loadFavorite('${escapeAttr(title)}')">
+
+            <div
+                class="result-image"
+                style="display:flex;align-items:center;justify-content:center;font-size:65px">
+
+                ⭐
+
+            </div>
+
+            <div class="result-content">
+
+                <h3>${escapeHtml(title)}</h3>
+
+                <div class="result-description">
+                    Saved favorite article
+                </div>
+
+                <div class="card-bottom">
+
+                    <span class="read-btn">
+                        Open →
+                    </span>
+
+                    <span
+                        class="favorite"
+                        onclick="event.stopPropagation();toggleFavorite('${escapeAttr(title)}')">
+                        ★
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+async function loadFavorite(title){
+
+    document.getElementById("searchInput").value = title;
+
+    currentCategory = "all";
+
+    await searchWiki();
+
+}
+
+
+/* RECENT SEARCHES */
+
+function saveRecent(query){
+
+    let recent =
+        JSON.parse(
+            localStorage.getItem("worldRecent") || "[]"
+        );
+
+
+    recent =
+        recent.filter(x => x.toLowerCase() !== query.toLowerCase());
+
+
+    recent.unshift(query);
+
+    recent = recent.slice(0,10);
+
+
+    localStorage.setItem(
+        "worldRecent",
+        JSON.stringify(recent)
+    );
+
+
+    renderRecent();
+
+}
+
+
+function renderRecent(){
+
+    const recent =
+        JSON.parse(
+            localStorage.getItem("worldRecent") || "[]"
+        );
+
+
+    const container =
+        document.getElementById("recent");
+
+
+    if(!recent.length){
+
+        container.innerHTML = "";
+
+        return;
+
+    }
+
+
+    container.innerHTML = `
+
+        <h3>🕘 Recent Searches</h3>
+
+        <div class="recent-list">
+
+            ${
+                recent.map(query => `
+
+                    <div
+                        class="recent-item"
+                        onclick="useRecent('${escapeAttr(query)}')">
+
+                        ${escapeHtml(query)}
+
+                    </div>
+
+                `).join("")
+            }
+
+        </div>
+
+    `;
+
+}
+
+
+function useRecent(query){
+
+    document.getElementById("searchInput").value = query;
+
+    searchWiki();
+
+}
+
+
+renderRecent();
+
+
+/* CLEAR */
+
+function clearSearch(){
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("results").innerHTML = "";
+
+    document.getElementById("detail").innerHTML = "";
+
+    document.getElementById("detail").style.display = "none";
+
+    document.getElementById("results").style.display = "grid";
+
+    document.getElementById("status").textContent =
+        "Search for anything in the world.";
+
+}
+
+
+/* BACK */
+
+function backToResults(){
+
+    document.getElementById("detail").style.display = "none";
+
+    document.getElementById("results").style.display = "grid";
+
+    window.scrollTo({
+
+        top:0,
+        behavior:"smooth"
+
+    });
+
+}
+
+
+/* LOADING */
+
+function showLoading(){
+
+    document.getElementById("detail").style.display = "none";
+
+    const results =
+        document.getElementById("results");
+
+    results.style.display = "block";
+
+    results.innerHTML = `
+
+        <div class="loading">
+
+            <div class="spinner"></div>
+
+            <p>Searching the world...</p>
+
+        </div>
+
+    `;
+
+    document.getElementById("status").textContent =
+        "Loading...";
+
+}
+
+
+function showArticleLoading(title){
+
+    document.getElementById("results").style.display = "none";
+
+    const detail =
+        document.getElementById("detail");
+
+    detail.style.display = "block";
+
+    detail.innerHTML = `
+
+        <div class="loading">
+
+            <div class="spinner"></div>
+
+            <p>Loading detailed information about
+               <b>${escapeHtml(title)}</b>...</p>
+
+        </div>
+
+    `;
+
+}
+
+
+function showEmpty(message){
+
+    document.getElementById("results").style.display = "block";
+
+    document.getElementById("detail").style.display = "none";
+
+
+    document.getElementById("results").innerHTML = `
+
+        <div class="empty">
+
+            <div class="empty-icon">🔎</div>
+
+            <h2>${escapeHtml(message)}</h2>
+
+            <p style="margin-top:10px">
+                Try another name, topic, animal, person or place.
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* SECURITY HELPERS */
+
+function escapeHtml(value){
+
+    return String(value)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+function escapeAttr(value){
+
+    return escapeHtml(value);
+
+}
+
+
+function stripHTML(value){
+
+    const temp = document.createElement("div");
+
+    temp.innerHTML = value;
+
+    return temp.textContent || temp.innerText || "";
+
+}
+
+</script>
+
+</body>
+</html>
